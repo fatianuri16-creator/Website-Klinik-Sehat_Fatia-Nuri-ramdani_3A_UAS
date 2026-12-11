@@ -1,0 +1,295 @@
+/* ============================================================
+   Health — modern design layer (2026)                HMBUILD:2
+   A clean, contemporary medical/healthcare look over the
+   existing markup. Loaded LAST so it wins. Simple + cohesive.
+   ============================================================ */
+
+:root {
+  --accent: #0284c7;        /* sky-600 — trustworthy medical blue */
+  --accent-deep: #0369a1;   /* sky-700 */
+  --accent-soft: #e0f2fe;   /* sky-100 */
+  --accent-2: #0d9488;      /* teal-600 */
+  --accent-2-deep: #0f766e; /* teal-700 */
+  --ink: #0f2942;           /* deep navy — headings */
+  --text: #475569;          /* slate-600 — body */
+  --muted: #64748b;         /* slate-500 */
+  --line: #e6edf3;
+  --bg: #ffffff;
+  --bg-soft: #f5f8fb;
+  --footer: #0f172a;        /* slate-900 — polished dark footer */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 14px rgba(15,41,66,.06), 0 1px 3px rgba(15,41,66,.05);
+  --shadow-hover: 0 18px 40px rgba(15,41,66,.14);
+  --maxw: 1140px;
+}
+
+/* ---------- base ---------- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; transition: color .15s ease; }
+a:hover { color: var(--accent-deep); text-decoration: none; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.3;
+}
+.text-primary { color: var(--accent) !important; }
+.text-secondary { color: var(--accent-2) !important; }
+.container { max-width: var(--maxw); }
+
+/* ---------- Bootstrap 4 → 5 compat shims (markup still uses old classes) ---------- */
+.float-left { float: left !important; }
+.float-none { float: none !important; }
+@media (min-width: 768px) { .float-md-right { float: right !important; } }
+.btn-block { display: block; width: 100%; }
+
+/* ---------- navbar ---------- */
+.probootstrap-navbar-dark {
+  background: linear-gradient(90deg, var(--accent-deep) 0%, var(--accent) 100%) !important;
+  box-shadow: 0 2px 10px rgba(15,41,66,.10);
+}
+.probootstrap-navbar-dark .navbar-nav > .nav-item > .nav-link {
+  color: rgba(255,255,255,.86) !important;
+  font-weight: 600;
+  letter-spacing: .08em;
+  position: relative;
+}
+.probootstrap-navbar-dark .navbar-nav > .nav-item > .nav-link:hover,
+.probootstrap-navbar-dark .navbar-nav > .nav-item.active > .nav-link {
+  color: #fff !important;
+}
+.probootstrap-navbar-dark .navbar-nav > .nav-item > .nav-link::after {
+  content: ""; position: absolute; left: 20px; right: 20px; bottom: 7px; height: 2px;
+  background: #5eead4; border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+}
+.probootstrap-navbar-dark .navbar-nav > .nav-item:hover > .nav-link::after,
+.probootstrap-navbar-dark .navbar-nav > .nav-item.active > .nav-link::after { transform: scaleX(1); }
+@media (max-width: 991px) {
+  .probootstrap-navbar-dark .navbar-nav > .nav-item > .nav-link::after { display: none; }
+}
+.probootstrap-navbar-dark .probootstrap-search-form .form-group .form-control {
+  background: rgba(255,255,255,.16) !important;
+  border-radius: 999px;
+  height: 40px;
+  padding-left: 18px; padding-right: 44px;
+}
+.probootstrap-navbar-dark .probootstrap-search-form .form-group .form-control:focus,
+.probootstrap-navbar-dark .probootstrap-search-form .form-group .form-control:active {
+  background: rgba(255,255,255,.26) !important;
+}
+
+/* ---------- header (logo + phone) ---------- */
+.probootstrap-contact-phone { color: var(--accent); }
+.probootstrap-contact-phone a { color: var(--accent); }
+.probootstrap-contact-phone .icon { border-color: var(--accent); }
+.probootstrap-contact-phone .icon i { color: var(--accent); }
+
+/* ---------- page / hero headers (section.mb-5 on every page) ---------- */
+section.mb-5 { padding-top: 1rem; }
+section.mb-5 .display-4 { color: var(--ink); font-weight: 800; letter-spacing: -.03em; }
+section.mb-5 .lead { color: var(--muted); }
+section.mb-5 .lead.text-secondary { color: var(--accent-2) !important; }
+
+/* ---------- features band (2 photos + opening hours) ---------- */
+.probootstrap-features-1 { box-shadow: none; }
+.probootstrap-features-1 .container { box-shadow: none; }
+.probootstrap-features-1 .probootstrap-feature-item,
+.probootstrap-features-1 .probootstrap-opening {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15,41,66,.16);
+  transition: transform .3s ease;
+}
+.probootstrap-features-1 .probootstrap-feature-item:hover { transform: translateY(-4px); }
+.probootstrap-features-1 .probootstrap-feature-item::before {
+  background: linear-gradient(to top, rgba(8,32,58,.78) 0%, rgba(8,32,58,.20) 55%, transparent 100%) !important;
+}
+.probootstrap-features-1 .probootstrap-feature-item h2,
+.probootstrap-features-1 .probootstrap-opening h2 { letter-spacing: .12em; }
+.probootstrap-features-1 .probootstrap-opening {
+  background: linear-gradient(160deg, var(--accent-2) 0%, var(--accent-2-deep) 100%);
+}
+
+/* ---------- services: aside + media cards ---------- */
+.probootstrap-aside-stretch-left,
+.probootstrap-aside-stretch-right { background: var(--accent-deep); }
+.probootstrap-aside-stretch-left:before,
+.probootstrap-aside-stretch-right:before { background: var(--accent-deep); }
+.probootstrap-aside-stretch-left a,
+.probootstrap-aside-stretch-right a { color: #bae6fd; }
+.probootstrap-aside-stretch-left a:hover,
+.probootstrap-aside-stretch-right a:hover { color: #fff; }
+.probootstrap-aside-stretch-left .arrow-link.text-white { color: #fff !important; }
+/* restore the intended left padding on the content column (BS4 pl-md-5 was zeroed by ps-0) */
+@media (min-width: 768px) {
+  .probootstrap-services .col-md-9.ps-0 { padding-left: 2.75rem !important; }
+}
+
+.probootstrap-media {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 30px 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  transition: transform .2s ease, box-shadow .2s ease;
+  height: 100%;
+}
+.probootstrap-media:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.probootstrap-media .probootstrap-icon span { color: var(--accent); }
+.probootstrap-media.text-center .probootstrap-icon span { color: var(--accent-2); }
+.probootstrap-media h3 { color: var(--ink) !important; margin-bottom: .5rem; }
+.probootstrap-media h3.text-secondary { color: var(--ink) !important; }
+.probootstrap-media p { color: var(--text); margin-bottom: 0; }
+
+/* ---------- CTA overlay section (deep gradient instead of flat gray) ---------- */
+.probootstrap-section.overlay.bg-image::before {
+  background: linear-gradient(120deg, rgba(8,32,58,.85) 0%, rgba(3,105,161,.72) 100%) !important;
+}
+/* lift content above the overlay :before (it painted on top of the static container,
+   dimming the heading + turning the button into a ghost) */
+.probootstrap-section.overlay .container { position: relative; z-index: 2; }
+.probootstrap-section.overlay .display-4 { color: #fff; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 18px rgba(4,18,38,.35); }
+.probootstrap-section.overlay .lead { color: rgba(255,255,255,.92); }
+.probootstrap-section.overlay .btn-secondary {
+  background: #fff; border-color: #fff; color: var(--accent-deep);
+}
+.probootstrap-section.overlay .btn-secondary:hover,
+.probootstrap-section.overlay .btn-secondary:focus,
+.probootstrap-section.overlay .btn-secondary:active {
+  background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent-deep);
+}
+
+/* ---------- blog + appointment (two-tone blue) ---------- */
+.probootstrap-blog-appointment { background: var(--accent); }
+.probootstrap-blog-appointment .probootstrap-blog-list li h2 a { color: #fff; }
+.probootstrap-blog-appointment .probootstrap-blog-list li h2 .date { color: rgba(255,255,255,.6); }
+/* restore intended paddings (BS4 pr/pt/pb-md-5 zeroed by pe-0/pt-0/pb-0) */
+@media (min-width: 768px) {
+  .probootstrap-blog-appointment .col-md-6.pe-0 {
+    padding-right: 3rem !important; padding-top: 3rem !important; padding-bottom: 3rem !important;
+  }
+  .probootstrap-blog-appointment .col-md-6.p-3 { padding: 2.5rem !important; }
+}
+
+/* ---------- filled/rounded inputs on the coloured sections ---------- */
+.probootstrap-blog-appointment .form-control,
+.probootstrap-subscribe .form-control {
+  background: rgba(255,255,255,.14) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: var(--radius-sm);
+  height: 52px;
+  padding-left: 18px; padding-right: 18px;
+  color: #fff !important;
+}
+.probootstrap-blog-appointment .form-control:focus,
+.probootstrap-subscribe .form-control:focus {
+  background: rgba(255,255,255,.22) !important; border-color: #fff !important;
+}
+.probootstrap-blog-appointment textarea.form-control {
+  height: 140px !important; padding-top: 12px; border-radius: var(--radius-sm);
+}
+
+/* ---------- doctors / team ---------- */
+.probootstrap-section.bg-light { background: var(--bg-soft) !important; }
+.prbootstrap-team { background: var(--accent-deep); overflow: hidden; border-radius: 4px; }
+.prbootstrap-team img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.prbootstrap-team:hover { background: var(--accent-2); }
+.prbootstrap-team:hover img { transform: scale(1.06); }
+.prbootstrap-team .probootstrap-person-text .name { color: #fff; }
+.prbootstrap-team .probootstrap-person-text .title { color: rgba(255,255,255,.6); }
+
+/* ---------- counters ---------- */
+.probootstrap-counter .probootstrap-number { color: var(--accent); font-weight: 700; }
+.probootstrap-counter .probootstrap-label { color: var(--muted); }
+/* keep the scroll-reveal, but make sure the completed state is fully visible
+   (the base .probootstrap-animate sets visibility:hidden; lock it back on once revealed) */
+.probootstrap-animate.animated,
+.probootstrap-animate.probootstrap-animated { visibility: visible !important; opacity: 1; }
+
+/* ---------- subscribe ---------- */
+.probootstrap-subscribe { background: linear-gradient(120deg, var(--accent) 0%, var(--accent-deep) 100%); }
+.probootstrap-subscribe .btn.btn-primary {
+  background: #fff; border-color: #fff; color: var(--accent-deep);
+}
+.probootstrap-subscribe .btn.btn-primary:hover,
+.probootstrap-subscribe .btn.btn-primary:focus,
+.probootstrap-subscribe .btn.btn-primary:active {
+  background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent-deep);
+}
+
+/* ---------- inner-page article body: keep dark-on-light + readable ---------- */
+.probootstrap-services .probootstrap-inside h1 { color: var(--ink); font-weight: 700; }
+.probootstrap-services .probootstrap-inside p { color: var(--text); }
+
+/* contact form inputs (white background → visible bordered fields) */
+.probootstrap-form .form-control {
+  border: 1px solid #dbe3ea !important;
+  border-radius: var(--radius-sm);
+  background: #fff !important;
+  color: var(--ink) !important;
+  height: auto;
+  min-height: 52px;
+  padding: 12px 16px;
+}
+.probootstrap-form textarea.form-control { min-height: 160px; }
+.probootstrap-form .form-control:focus,
+.probootstrap-form .form-control:active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(2,132,199,.12);
+}
+
+/* ---------- buttons: pill-shaped + branded ---------- */
+.btn {
+  border-radius: 999px;
+  padding: 15px 32px;
+  letter-spacing: .06em;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.btn-primary:hover,
+.btn.btn-primary:focus,
+.btn.btn-primary:active { background: var(--accent-deep); border-color: var(--accent-deep); box-shadow: 0 10px 24px rgba(2,132,199,.28); }
+.btn.btn-secondary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.btn.btn-secondary:hover,
+.btn.btn-secondary:focus,
+.btn.btn-secondary:active { background: var(--accent-2-deep); border-color: var(--accent-2-deep); box-shadow: 0 10px 24px rgba(13,148,136,.28); }
+.btn-outline-primary { border-color: var(--accent) !important; color: var(--accent); }
+.btn-outline-secondary { border-color: var(--accent-2) !important; color: var(--accent-2); }
+
+/* ---------- footer: polished dark slate ---------- */
+.probootstrap-footer { background: var(--footer); color: #94a3b8 !important; padding: 5em 0 2.5em 0; }
+.probootstrap-footer .heading { color: #fff; }
+.probootstrap-footer p { color: #94a3b8 !important; }
+.probootstrap-footer a { color: #94a3b8; }
+.probootstrap-footer a:hover { color: #5eead4; }
+.probootstrap-footer-recent-post li { border-bottom-color: rgba(255,255,255,.08); }
+.probootstrap-footer-recent-post li a { color: #94a3b8; }
+.probootstrap-footer-recent-post li a span { color: #64748b; }
+.probootstrap-footer-recent-post li a:hover { color: #fff; }
+.probootstrap-footer-links a { color: #94a3b8; }
+.probootstrap-footer-links a:hover,
+.probootstrap-footer-links a:active,
+.probootstrap-footer-links a:focus { color: #5eead4; }
+.probootstrap-footer-social li a { color: #94a3b8; font-size: 20px; }
+.probootstrap-footer-social li a:hover { color: #5eead4; }
+.probootstrap-footer .probootstrap-copyright {
+  border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: 1.5rem; padding-top: 1.75rem;
+}
+.probootstrap-footer .probootstrap-copyright p { color: #64748b !important; }
+.probootstrap-footer .probootstrap-copyright p a { color: #cbd5e1 !important; }
+.probootstrap-footer .probootstrap-copyright p a:hover { color: #fff !important; }
