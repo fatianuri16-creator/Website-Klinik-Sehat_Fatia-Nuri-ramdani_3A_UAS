@@ -53,11 +53,9 @@
 </div>
 
 <div class="mt-4">
-    <a href="{{ route('user.profile.edit') }}"
-        class="btn text-white"
-        style="background-color: #14532d;">
-    <i class="bi bi-pencil-square"></i>
-    Edit Profil
+    <a href="{{ route('admin.profile.edit') }}" class="btn text-white"
+            style="background-color: #14532d;">
+        <i class="bi bi-pencil-square"></i> Edit Profil
     </a>
 </div>
 

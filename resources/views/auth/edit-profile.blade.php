@@ -66,7 +66,8 @@
             <input type="password" name="password_confirmation" class="form-control">
         </div>
 
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn text-white"
+            style="background-color: #14532d;">
             <i class="bi bi-save"></i> Simpan Perubahan
         </button>
 
